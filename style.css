@@ -1,0 +1,317 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f7f5fc;
+  color: #302747;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* LOGIN PAGE */
+
+.auth-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: linear-gradient(135deg, #eee5ff, #ffffff);
+}
+
+.login-card {
+  background: white;
+  width: 100%;
+  max-width: 420px;
+  padding: 40px 30px;
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgba(70, 40, 120, 0.12);
+  text-align: center;
+}
+
+.logo {
+  color: #7447bd;
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+.login-card h2 {
+  margin: 25px 0;
+}
+
+.login-card p {
+  margin-top: 15px;
+  color: #777;
+}
+
+.login-card a {
+  color: #7447bd;
+  font-weight: bold;
+}
+
+/* HEADER */
+
+header {
+  background: #7047b7;
+  color: white;
+  padding: 20px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+header h1 {
+  font-size: 28px;
+}
+
+header p {
+  margin-top: 5px;
+  color: #eee5ff;
+}
+
+.user-area {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+/* WEBSITE LAYOUT */
+
+.layout {
+  display: flex;
+  min-height: calc(100vh - 90px);
+}
+
+.sidebar {
+  width: 245px;
+  background: white;
+  padding: 15px;
+  border-right: 1px solid #e9e1f4;
+  flex-shrink: 0;
+}
+
+.sidebar button {
+  display: block;
+  width: 100%;
+  background: transparent;
+  color: #51416c;
+  text-align: left;
+  margin-bottom: 7px;
+}
+
+.sidebar button:hover {
+  background: #eee6ff;
+  color: #7047b7;
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+  padding: 30px;
+}
+
+.page h2 {
+  color: #7047b7;
+  margin-bottom: 15px;
+}
+
+/* BUTTONS */
+
+button {
+  background: #7447bd;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 17px;
+  margin-top: 10px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+button:hover {
+  background: #54318f;
+}
+
+.logout {
+  background: #ffffff;
+  color: #7047b7;
+  margin: 0;
+}
+
+/* INPUTS */
+
+input, select, textarea {
+  width: 100%;
+  padding: 13px;
+  margin: 10px 0 16px;
+  border: 1px solid #d8c9ef;
+  border-radius: 8px;
+  background: #fff;
+  color: #302747;
+  font-size: 14px;
+}
+
+textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+/* DASHBOARD */
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin: 25px 0;
+}
+
+.stat-card {
+  background: white;
+  padding: 25px 18px;
+  border-radius: 13px;
+  border-left: 5px solid #8e65d0;
+  box-shadow: 0 3px 12px rgba(50, 30, 90, 0.06);
+  overflow-wrap: anywhere;
+}
+
+.stat-card h3 {
+  font-size: 14px;
+  color: #777;
+}
+
+.stat-card h2 {
+  margin-top: 15px;
+  font-size: 23px;
+}
+
+/* PANELS */
+
+.panel {
+  background: white;
+  border-radius: 15px;
+  padding: 25px;
+  margin-top: 20px;
+  box-shadow: 0 3px 12px rgba(50, 30, 90, 0.06);
+}
+
+.panel h3 {
+  color: #7047b7;
+  margin-bottom: 15px;
+}
+
+.panel li {
+  padding: 9px 0;
+}
+
+/* TRANSACTION LIST */
+
+.transaction-item {
+  padding: 13px;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.positive {
+  color: #16864b;
+  font-weight: bold;
+}
+
+.negative {
+  color: #d34d58;
+  font-weight: bold;
+}
+
+/* REPORT CHART */
+
+canvas {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 20px auto;
+}
+
+/* EMERGENCY PROGRESS */
+
+.progress-track {
+  width: 100%;
+  height: 20px;
+  background: #eee9f5;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-top: 20px;
+}
+
+#progressBar {
+  height: 100%;
+  width: 0%;
+  background: #7952c4;
+  transition: width 0.4s ease;
+}
+
+/* ALERTS AND SUGGESTIONS */
+
+.result-card {
+  background: #f4efff;
+  padding: 17px;
+  margin: 15px 0;
+  border-radius: 10px;
+  border-left: 4px solid #8054c5;
+}
+
+.result-card h3 {
+  margin-bottom: 8px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1000px) {
+  .dashboard-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .sidebar button {
+    font-size: 12px;
+  }
+
+  .content {
+    padding: 15px;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}

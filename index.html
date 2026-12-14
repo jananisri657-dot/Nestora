@@ -1,0 +1,296 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NeSTORA - Smart Family Budget</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Bill scanning OCR library -->
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+</head>
+<body>
+
+<!-- LOGIN PAGE -->
+<div id="authPage" class="auth-container">
+  <div class="login-card">
+    <h1 class="logo">NeSTORA</h1>
+    <p>Smart Family Budget Management</p>
+
+    <div id="loginForm">
+      <h2>Welcome Back!</h2>
+      <input id="loginId" placeholder="Enter User ID">
+      <input id="loginPassword" type="password" placeholder="Enter Password">
+      <button onclick="login()">Login</button>
+      <p>New user? <a href="#" onclick="showRegister()">Create Account</a></p>
+    </div>
+
+    <div id="registerForm" class="hidden">
+      <h2>Create Your Account</h2>
+      <input id="regName" placeholder="Full Name">
+      <input id="regId" placeholder="Create User ID">
+      <input id="regPassword" type="password" placeholder="Create Password">
+      <button onclick="register()">Register</button>
+      <p>Already registered? <a href="#" onclick="showLogin()">Login</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN WEBSITE -->
+<div id="appPage" class="hidden">
+
+  <header>
+    <div>
+      <h1>NeSTORA</h1>
+      <p>Smart Family Budget Management</p>
+    </div>
+    <div class="user-area">
+      <span id="welcomeUser"></span>
+      <button class="logout" onclick="logout()">Logout</button>
+    </div>
+  </header>
+
+  <div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <button onclick="showPage('home')">🏠 Home</button>
+      <button onclick="showPage('income')">💰 Add Income</button>
+      <button onclick="showPage('transaction')">➕ Add Transaction</button>
+      <button onclick="showPage('family')">👨‍👩‍👧 Family Members</button>
+      <button onclick="showPage('reports')">📊 Reports</button>
+      <button onclick="showPage('bills')">🧾 Bill Scanning</button>
+      <button onclick="showPage('voice')">🎤 Voice Entry</button>
+      <button onclick="showPage('emergency')">🛡 Emergency Fund</button>
+      <button onclick="showPage('suggestions')">🤖 AI Suggestions</button>
+      <button onclick="showPage('prediction')">🔮 Financial Prediction</button>
+      <button onclick="showPage('alerts')">🔔 Expense Alerts</button>
+      <button onclick="showPage('help')">❓ Help</button>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="content">
+
+      <!-- HOME -->
+      <section id="home" class="page">
+        <h2>Family Financial Dashboard</h2>
+        <p>Welcome to your personal financial dashboard.</p>
+
+        <div class="dashboard-grid">
+          <div class="stat-card">
+            <h3>Total Income</h3>
+            <h2 id="homeIncome">₹0</h2>
+          </div>
+          <div class="stat-card">
+            <h3>Total Expenses</h3>
+            <h2 id="homeExpense">₹0</h2>
+          </div>
+          <div class="stat-card">
+            <h3>Remaining Balance</h3>
+            <h2 id="homeBalance">₹0</h2>
+          </div>
+          <div class="stat-card">
+            <h3>Emergency Savings</h3>
+            <h2 id="homeEmergency">₹0</h2>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Recent Transactions</h3>
+          <div id="recentTransactions">No transactions added yet.</div>
+        </div>
+      </section>
+
+      <!-- ADD INCOME -->
+      <section id="income" class="page hidden">
+        <h2>Add Family Income</h2>
+        <div class="panel">
+          <label>Income Source</label>
+          <input id="incomeSource" placeholder="Salary, Business, Other">
+
+          <label>Family Member</label>
+          <select id="incomeMember"></select>
+
+          <label>Income Amount (₹)</label>
+          <input id="incomeAmount" type="number" min="0.01" placeholder="Enter amount">
+
+          <label>Income Date</label>
+          <input id="incomeDate" type="date">
+
+          <button onclick="addIncome()">Save Income</button>
+        </div>
+      </section>
+
+      <!-- TRANSACTION -->
+      <section id="transaction" class="page hidden">
+        <h2>Add Expense Transaction</h2>
+        <div class="panel">
+          <label>Expense Category</label>
+          <select id="expenseCategory">
+            <option value="">Select Category</option>
+            <option>Food</option>
+            <option>Rent</option>
+            <option>Education</option>
+            <option>Medical</option>
+            <option>Travel</option>
+            <option>Shopping</option>
+            <option>Electricity</option>
+            <option>Transport</option>
+            <option>Festival</option>
+            <option>Emergency</option>
+            <option>Other</option>
+          </select>
+
+          <label>Expense Description</label>
+          <input id="expenseDescription" placeholder="Enter expense details">
+
+          <label>Family Member</label>
+          <select id="expenseMember"></select>
+
+          <label>Amount (₹)</label>
+          <input id="expenseAmount" type="number" min="0.01" placeholder="Enter amount">
+
+          <label>Date</label>
+          <input id="expenseDate" type="date">
+
+          <button onclick="addExpense()">Add Transaction</button>
+        </div>
+      </section>
+
+      <!-- FAMILY MEMBERS -->
+      <section id="family" class="page hidden">
+        <h2>Family Member Management</h2>
+        <div class="panel">
+          <input id="familyName" placeholder="Enter family member name">
+          <button onclick="addFamilyMember()">Add Family Member</button>
+          <div id="familyList"></div>
+        </div>
+      </section>
+
+      <!-- REPORTS -->
+      <section id="reports" class="page hidden">
+        <h2>Expense Reports</h2>
+        <div class="panel">
+          <h3>Category-wise Expense Analysis</h3>
+          <p>Pie chart based on your recorded expenses.</p>
+          <canvas id="expenseChart" width="450" height="300"></canvas>
+          <div id="reportDetails"></div>
+        </div>
+      </section>
+
+      <!-- BILL SCANNING -->
+      <section id="bills" class="page hidden">
+        <h2>Automatic Bill Scanning</h2>
+        <div class="panel">
+          <p>Upload a bill image to extract its text and amount.</p>
+          <input type="file" id="billFile" accept="image/*">
+          <button onclick="scanBill()">Scan Bill</button>
+          <p id="scanStatus"></p>
+          <textarea id="billResult" placeholder="Scanned bill text will appear here"></textarea>
+          <input id="scannedAmount" type="number" placeholder="Extracted amount">
+          <select id="billCategory">
+            <option>Food</option>
+            <option>Shopping</option>
+            <option>Medical</option>
+            <option>Electricity</option>
+            <option>Other</option>
+          </select>
+          <button onclick="saveScannedBill()">Save Scanned Expense</button>
+        </div>
+      </section>
+
+      <!-- VOICE ENTRY -->
+      <section id="voice" class="page hidden">
+        <h2>Voice-Based Expense Entry</h2>
+        <div class="panel">
+          <p>Choose your preferred language.</p>
+          <select id="voiceLanguage">
+            <option value="en-IN">English</option>
+            <option value="ta-IN">தமிழ் (Tamil)</option>
+          </select>
+          <button onclick="startVoiceEntry()">🎤 Start Speaking</button>
+          <p id="voiceStatus">Waiting for voice input.</p>
+          <textarea id="voiceText" placeholder="Your spoken expense will appear here"></textarea>
+          <input id="voiceAmount" type="number" placeholder="Expense amount">
+          <input id="voiceDescription" placeholder="Expense description">
+          <button onclick="saveVoiceExpense()">Save Voice Expense</button>
+        </div>
+      </section>
+
+      <!-- EMERGENCY FUND -->
+      <section id="emergency" class="page hidden">
+        <h2>Emergency Fund Management</h2>
+        <div class="panel">
+          <label>Current Emergency Savings (₹)</label>
+          <input id="emergencyAmount" type="number" min="0" placeholder="Enter savings">
+
+          <label>Emergency Savings Target (₹)</label>
+          <input id="emergencyTarget" type="number" min="1" placeholder="Enter target">
+
+          <button onclick="saveEmergencyFund()">Update Emergency Fund</button>
+          <h3 id="emergencyProgress">No savings information entered.</h3>
+          <div class="progress-track">
+            <div id="progressBar"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- AI SUGGESTIONS -->
+      <section id="suggestions" class="page hidden">
+        <h2>Smart Financial Suggestions</h2>
+        <div class="panel">
+          <p>Generate recommendations from your recorded family income and expenses.</p>
+          <button onclick="generateSuggestions()">Analyze My Finances</button>
+          <div id="suggestionResults"></div>
+        </div>
+      </section>
+
+      <!-- FINANCIAL PREDICTION -->
+      <section id="prediction" class="page hidden">
+        <h2>Family-Specific Financial Prediction</h2>
+        <div class="panel">
+          <p>Estimate future spending using your entered transaction history.</p>
+          <button onclick="predictExpenses()">Predict Future Expenses</button>
+          <div id="predictionResults"></div>
+        </div>
+      </section>
+
+      <!-- ALERTS -->
+      <section id="alerts" class="page hidden">
+        <h2>Explainable Expense Alerts</h2>
+        <div class="panel">
+          <p>Understand why your family spending needs attention.</p>
+          <button onclick="generateAlerts()">Check Expense Alerts</button>
+          <div id="alertResults"></div>
+        </div>
+      </section>
+
+      <!-- HELP -->
+      <section id="help" class="page hidden">
+        <h2>Help & Support</h2>
+        <div class="panel">
+          <h3>How to use NeSTORA</h3>
+          <ol>
+            <li>Register with your own User ID and password.</li>
+            <li>Login to your account.</li>
+            <li>Add family members.</li>
+            <li>Enter each member's income.</li>
+            <li>Add your family expenses.</li>
+            <li>Upload bills for text scanning.</li>
+            <li>Use Tamil or English voice entry.</li>
+            <li>View reports and emergency fund progress.</li>
+            <li>Generate financial suggestions and predictions.</li>
+          </ol>
+          <h3>Important</h3>
+          <p>All dashboard calculations use the data entered in your account. No sample expenses are automatically created.</p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
